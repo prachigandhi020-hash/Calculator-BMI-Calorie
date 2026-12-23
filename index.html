@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="description" content="Calculate simple interest in INR using an annual percentage rate and years, months, days or dates. See annual interest, interest for your term and total amount.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f3f5ff">
+  <meta name="application-name" content="Sumleaf">
+  <!-- deployment-metadata:start -->
+  <!-- deployment-metadata:end -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Sumleaf">
+  <meta property="og:title" content="Simple Interest Calculator (INR) | Sumleaf">
+  <meta property="og:description" content="Calculate annual interest, interest for your chosen term and the total amount in INR. Includes duration and date calculations.">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Sumleaf: white calculator with an amber equals symbol on green">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Simple Interest Calculator (INR)">
+  <meta name="twitter:description" content="Calculate annual interest, interest for your chosen term and total amount in INR.">
+  <meta name="twitter:image:alt" content="Sumleaf calculator icon">
+  <title>Simple Interest Calculator (INR) | Sumleaf</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="premium.js" defer></script>
+  <script id="site-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "#website",
+        "name": "Sumleaf",
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "#webpage",
+        "name": "Simple Interest Calculator (INR) | Sumleaf",
+        "description": "Calculate simple interest in INR using years, months, days or dates.",
+        "inLanguage": "en-IN",
+        "isPartOf": { "@id": "#website" },
+        "mainEntity": { "@id": "#interest-application" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "#interest-application",
+        "name": "Simple Interest Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "en-IN",
+        "isAccessibleForFree": true,
+        "description": "Calculate annual interest, term interest and total amount from an INR principal and an annual percentage rate.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "featureList": ["Annual percentage interest", "Years, months and days", "Date-based simple interest"]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main-content">Skip to calculator</a>
+  <main class="page" id="main-content">
+    <div class="tool-picker">
+      <header class="page-header">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="13" fill="#4338ca"/>
+          <path d="M10 24Q8 9 30 9Q32 31 15 29L25 15Z" fill="#ceff94"/>
+        </svg>
+        <h1>Sumleaf</h1>
+      </header>
+      <p class="page-subtitle">Everyday math for your money and health.</p>
+      <svg class="still-life" viewBox="0 0 340 210" aria-hidden="true">
+        <ellipse cx="169" cy="182" rx="143" ry="12" fill="#343087" opacity=".1"/>
+        <g stroke="#242553" stroke-width="3" stroke-linejoin="round">
+          <path fill="#98dbac" d="M119 172Q28 163 33 72Q109 78 119 172M100 166Q58 46 125 26Q161 92 100 166"/>
+          <path fill="none" d="M104 176L52 99M100 166L119 57"/>
+          <g transform="rotate(10 180 110)">
+            <rect x="119" y="21" width="119" height="159" rx="17" fill="#38357b"/>
+            <rect x="113" y="16" width="119" height="159" rx="17" fill="#9085ff"/>
+            <rect x="127" y="31" width="91" height="38" rx="7" fill="#f8fff0"/>
+            <path d="M175 42l-13 16m25-16h21m-21 15h21" stroke-linecap="round"/>
+            <g fill="#fffaf2">
+              <rect x="128" y="82" width="22" height="21" rx="6"/>
+              <rect x="161" y="82" width="22" height="21" rx="6"/>
+              <rect x="194" y="82" width="22" height="21" rx="6"/>
+              <rect x="128" y="111" width="22" height="21" rx="6"/>
+              <rect x="161" y="111" width="22" height="21" rx="6"/>
+              <rect x="128" y="140" width="55" height="21" rx="6"/>
+              <rect x="194" y="111" width="22" height="50" rx="6" fill="#ffd16d"/>
+            </g>
+          </g>
+          <circle cx="248" cy="144" r="39" fill="#ffad70"/>
+          <circle cx="242" cy="144" r="39" fill="#ffda7e"/>
+          <path d="M226 160l32-32" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="231" cy="133" r="5" fill="#fff"/>
+          <circle cx="253" cy="155" r="5" fill="#fff"/>
+          <path fill="#fff" d="M289 35q2 21 19 23q-17 2-19 23q-2-21-19-23q17-2 19-23Z"/>
+        </g>
+      </svg>
+      <noscript><p class="status-message">JavaScript is required to calculate results.</p></noscript>
+
+      <div class="tabs" role="tablist" aria-label="Choose a calculator">
+        <button class="tab" type="button" role="tab" id="tab-interest" aria-controls="panel-interest" aria-selected="true">Interest</button>
+        <button class="tab" type="button" role="tab" id="tab-bmi" aria-controls="panel-bmi" aria-selected="false" tabindex="-1">BMI</button>
+        <button class="tab" type="button" role="tab" id="tab-calories" aria-controls="panel-calories" aria-selected="false" tabindex="-1">Calories</button>
+    </div>
+
+    </div>
+    <section class="calculator" id="panel-interest" role="tabpanel" aria-labelledby="tab-interest" tabindex="0">
+      <div class="section-heading">
+        <h2>Simple interest</h2>
+        <p>See how much interest builds up over time.</p>
+      </div>
+      <form id="interest-form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="principal">Principal amount (INR)</label>
+            <input id="principal" name="principal" type="number" inputmode="decimal" min="0.01" max="1000000000000" step="any" placeholder="e.g. 10000" aria-describedby="principal-error">
+            <span class="error" id="principal-error"></span>
+          </div>
+          <div class="field">
+            <label for="rate">Annual interest rate (%)</label>
+            <input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 5" aria-describedby="rate-error">
+            <span class="error" id="rate-error"></span>
+          </div>
+          <fieldset class="mode-field field-wide">
+            <legend>Time method</legend>
+            <div class="segmented-control" role="radiogroup" aria-label="Simple interest time method">
+              <label>
+                <input type="radio" name="interestMode" value="duration" checked>
+                <span>Duration</span>
+              </label>
+              <label>
+                <input type="radio" name="interestMode" value="date">
+                <span>Future date</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="time-fields field-wide" data-time-fields="duration">
+            <div class="field">
+              <label for="years">Years</label>
+              <input id="years" name="years" type="number" inputmode="numeric" min="0" max="100" step="1" value="1" aria-describedby="years-error">
+              <span class="error" id="years-error"></span>
+            </div>
+            <div class="field">
+              <label for="months">Months</label>
+              <input id="months" name="months" type="number" inputmode="numeric" min="0" max="11" step="1" value="0" aria-describedby="months-error">
+              <span class="error" id="months-error"></span>
+            </div>
+            <div class="field">
+              <label for="days">Days</label>
+              <input id="days" name="days" type="number" inputmode="numeric" min="0" max="365" step="1" value="0" aria-describedby="days-error">
+              <span class="error" id="days-error"></span>
+            </div>
+          </div>
+          <div class="time-fields date-fields field-wide" data-time-fields="date" hidden>
+            <div class="field">
+              <label for="start-date">Start date</label>
+              <input id="start-date" name="startDate" type="date" aria-describedby="start-date-error">
+              <span class="error" id="start-date-error"></span>
+            </div>
+            <div class="field">
+              <label for="end-date">End date</label>
+              <input id="end-date" name="endDate" type="date" aria-describedby="end-date-error">
+              <span class="error" id="end-date-error"></span>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary-button" type="submit">Calculate interest</button>
+          <button class="text-button" type="button" data-clear>Clear</button>
+        </div>
+      </form>
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <div class="result-item"><span>Annual interest amount</span><strong data-result="annualInterest">--</strong></div>
+        <div class="result-item"><span>Interest amount</span><strong data-result="interest">--</strong></div>
+        <div class="result-item result-total"><span>Total amount</span><strong data-result="total">--</strong></div>
+        <div class="result-item"><span>Time used</span><strong data-result="time">--</strong></div>
+        <div class="result-item"><span>Annualized duration</span><strong data-result="annualized">--</strong></div>
+      </div>
+    </section>
+
+    <section class="calculator" id="panel-bmi" role="tabpanel" aria-labelledby="tab-bmi" tabindex="0" hidden>
+      <div class="section-heading">
+        <h2>Body mass index</h2>
+        <p>For adults 18 and older.</p>
+      </div>
+      <form id="bmi-form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="bmi-age">Age (years)</label>
+            <input id="bmi-age" name="age" type="number" inputmode="numeric" min="18" max="120" step="1" placeholder="e.g. 25" aria-describedby="bmi-age-error">
+            <span class="error" id="bmi-age-error"></span>
+          </div>
+          <div class="field">
+            <label for="bmi-height">Height (cm)</label>
+            <input id="bmi-height" name="height" type="number" inputmode="decimal" min="100" max="250" step="any" placeholder="e.g. 170" aria-describedby="bmi-height-error">
+            <span class="error" id="bmi-height-error"></span>
+          </div>
+          <div class="field">
+            <label for="bmi-weight">Weight (kg)</label>
+            <input id="bmi-weight" name="weight" type="number" inputmode="decimal" min="10" max="500" step="any" placeholder="e.g. 70" aria-describedby="bmi-weight-error">
+            <span class="error" id="bmi-weight-error"></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary-button" type="submit">Calculate BMI</button>
+          <button class="text-button" type="button" data-clear>Clear</button>
+        </div>
+      </form>
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <div class="result-item"><span>BMI value</span><strong data-result="bmi">--</strong></div>
+        <div class="result-item"><span>Category</span><strong data-result="category">--</strong></div>
+      </div>
+    </section>
+
+    <section class="calculator" id="panel-calories" role="tabpanel" aria-labelledby="tab-calories" tabindex="0" hidden>
+      <div class="section-heading">
+        <h2>Daily calorie needs</h2>
+        <p>Adult estimate only.</p>
+      </div>
+      <form id="calorie-form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="calorie-age">Age (years)</label>
+            <input id="calorie-age" name="age" type="number" inputmode="numeric" min="18" max="120" step="1" placeholder="e.g. 25" aria-describedby="calorie-age-error">
+            <span class="error" id="calorie-age-error"></span>
+          </div>
+          <div class="field">
+            <label for="gender">Gender (formula)</label>
+            <select id="gender" name="gender" aria-describedby="gender-error">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+            <span class="error" id="gender-error"></span>
+          </div>
+          <div class="field">
+            <label for="calorie-weight">Weight (kg)</label>
+            <input id="calorie-weight" name="weight" type="number" inputmode="decimal" min="10" max="500" step="any" placeholder="e.g. 70" aria-describedby="calorie-weight-error">
+            <span class="error" id="calorie-weight-error"></span>
+          </div>
+          <div class="field">
+            <label for="calorie-height">Height (cm)</label>
+            <input id="calorie-height" name="height" type="number" inputmode="decimal" min="100" max="250" step="any" placeholder="e.g. 170" aria-describedby="calorie-height-error">
+            <span class="error" id="calorie-height-error"></span>
+          </div>
+          <div class="field field-wide">
+            <label for="activity">Activity level</label>
+            <select id="activity" name="activity" aria-describedby="activity-error">
+              <option value="">Select activity level</option>
+              <option value="1.2">Mostly sitting</option>
+              <option value="1.375">Light activity</option>
+              <option value="1.55">Moderate activity</option>
+              <option value="1.725">Active</option>
+              <option value="1.9">Very active</option>
+            </select>
+            <span class="error" id="activity-error"></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary-button" type="submit">Estimate calories</button>
+          <button class="text-button" type="button" data-clear>Clear</button>
+        </div>
+      </form>
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <div class="result-item"><span>Estimated daily requirement</span><strong data-result="calories">--</strong></div>
+      </div>
+    </section>
+    <section class="reference-section" aria-labelledby="formula-heading">
+      <h2 id="formula-heading">Simple interest formula</h2>
+      <p>Simple interest is calculated on the original principal. The annual rate is a percentage, so an annual rate of 20% means INR 20 interest per INR 100 of principal over one year.</p>
+      <p class="formula"><code>Interest = Principal &times; Rate &times; Time in years / 100</code></p>
+      <p>The total amount is the principal plus the interest. For a principal of INR 1,000 at 20% per year, the annual interest is INR 200.</p>
+      <div class="table-container">
+        <table>
+          <caption>INR 1,000 at a 20% annual rate</caption>
+          <thead><tr><th scope="col">Term</th><th scope="col">Interest (INR)</th><th scope="col">Total (INR)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1 year</th><td>200.00</td><td>1,200.00</td></tr>
+            <tr><th scope="row">6 months</th><td>100.00</td><td>1,100.00</td></tr>
+            <tr><th scope="row">30 days</th><td>16.44</td><td>1,016.44</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="reference-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Simple interest questions</h2>
+      <details>
+        <summary>What is 20% of INR 1,000?</summary>
+        <p>1,000 &times; 20 / 100 = INR 200. At a 20% annual simple interest rate, this is the interest for one year, giving a total amount of INR 1,200.</p>
+      </details>
+      <details>
+        <summary>What is the difference between simple and compound interest?</summary>
+        <p>Simple interest uses the original principal throughout the term. Compound interest also includes previously added interest in subsequent calculations.</p>
+      </details>
+      <details>
+        <summary>How are months and days converted into years?</summary>
+        <p>A duration is converted using years + months / 12 + days / 365. Six months is 0.5 years, so its simple interest is half the annual interest.</p>
+      </details>
+      <details>
+        <summary>How are dates and leap years handled?</summary>
+        <p>Date calculations use the actual number of days between the start and end dates, divided by 365. February 29 is counted when it falls in the interval. This is the Actual/365 Fixed convention; 366 days is 366/365 years.</p>
+      </details>
+    </section>
+    <footer class="page-footer">
+      <span>Sumleaf</span>
+      <a href="#formula-heading">Formula</a>
+      <a href="#faq-heading">Questions</a>
+    </footer>
+  </main>
+</body>
+</html>
